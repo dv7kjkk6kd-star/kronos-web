@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.write('<base href="' + (location.pathname.startsWith('/kronos-web/') ? '/kronos-web/' : '/') + '">')</script>
+<title>Tahle svíčka neexistuje — Kronos</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03181b">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&f[]=gambetta@500i&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.lost{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px 20px;overflow:hidden}
+.lost .in{position:relative;z-index:2}
+.big404{font:800 clamp(120px,30vw,340px)/.85 var(--display);color:#fff;letter-spacing:-.04em;animation:glitch 2.6s steps(1) infinite}
+@keyframes glitch{0%,86%,100%{text-shadow:0 0 50px rgba(198,255,61,.5);transform:none}88%{text-shadow:-6px 0 #ff4d5e,6px 0 #19e3a5;transform:translateX(3px) skewX(-6deg)}91%{text-shadow:5px 0 #c6ff3d,-5px 0 #2f6bff;transform:translateX(-4px)}}
+.lost h1{font-size:clamp(30px,5vw,56px);margin:18px 0 12px}
+.lost p{color:var(--muted);max-width:460px;margin:0 auto 30px}
+.lost .cta{justify-content:center}
+</style>
+</head>
+<body data-root="">
+<main class="lost">
+  <canvas id="contour" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="big404" aria-hidden="true">404</div>
+    <h1>Tahle svíčka <em class="hl">neexistuje.</em></h1>
+    <p>Ani Kronos ji nepředpověděl. Stránka se přesunula, nebo nikdy nebyla.</p>
+    <div class="cta"><a class="btn primary mag" href="./">Zpátky na úvod →</a><a class="btn ghost mag" href="predpoved/" style="color:#fff">Předpověď</a></div>
+  </div>
+</main>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="app.js"></script>
+</body>
+</html>

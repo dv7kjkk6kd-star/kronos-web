@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak Kronos funguje</title>
+<meta name="description" content="Svíčka se změní na token, model předpoví další a každý běh vybere jinou cestu.">
+<meta name="theme-color" content="#03181b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jak Kronos funguje">
+<meta property="og:description" content="Svíčka se změní na token, model předpoví další a každý běh vybere jinou cestu.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/kronos-web/jak-to-funguje/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/kronos-web/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem('kronosDark')==='1')document.documentElement.classList.add('dark')}catch(e){}</script>
+
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com"><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&f[]=gambetta@500i&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-root="../">
+<div id="progress" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="wrap"><div class="bar">
+    <a class="logo" href="../" aria-label="Kronos, úvodní stránka"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#062a2b" stroke="#c6ff3d" stroke-opacity=".5"/><g class="c"><rect x="6" y="9" width="3.5" height="9" rx="1" fill="#19e3a5"/></g><g class="c"><rect x="12.2" y="12" width="3.5" height="8" rx="1" fill="#ff4d5e"/></g><g class="c"><rect x="18.5" y="6" width="3.5" height="10" rx="1" fill="#c6ff3d"/></g><path d="M20 6 L24 3" stroke="#c6ff3d" stroke-width="1.6" stroke-dasharray="2 2"/></svg><span>Kronos</span></a>
+    <nav id="nav" aria-label="Stránky"><a href="../predpoved/">Předpověď</a><a href="../hra/">Ty vs Kronos</a><a href="../realita/">Realita</a><a href="../jak-to-funguje/" aria-current="page">Jak to funguje</a><a href="../navod/">Návod</a></nav>
+    <button class="theme" type="button" aria-label="Přepnout na tmavý režim">🌙</button>
+    <a class="btn primary mag cta-top" href="../hra/">Porazíš AI? 🎯</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+  </div></div>
+</header>
+<main>
+<section class="first s-deep">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>04 · Jak to funguje</span><h1 class="split" data-auto>Svíčky jsou <span class="hl">slova.</span></h1></div>
+      <p class="reveal">Claude rozseká text na tokeny a hádá další. Kronos rozseká graf na svíčky, každou udělá tokenem a hádá další svíčku. Scrolluj a sleduj obrázek vlevo.</p>
+    </div>
+    <div class="tok">
+      <div class="stage"><canvas id="stage" role="img" aria-label="Animace: svíčky se mění na tokeny, model předpoví další a vzorkuje víc cest"></canvas><div class="tag"><span>Kronos uvnitř</span><span id="stagelabel">krok 1</span></div></div>
+      <ol class="steps" id="steps">
+        <li data-n="1"><b>Čte svíčky</b><span>Každá svíčka nese otevření, maximum, minimum a zavření, plus objem, pokud ho máš. Kronos-small jich přečte až 512 najednou.</span></li>
+        <li data-n="2"><b>Svíčka → token</b><span>Tokenizér udělá z každé svíčky jeden token ze dvou částí: hrubé (limetková) a jemné (modrá). Jako by slovo mělo kořen a koncovku.</span><br><span class="bits" data-binary>1011 0110 · 0011 1001</span></li>
+        <li data-n="3"><b>Hádá další</b><span>Transformer se podívá na všechny předchozí tokeny a předpoví další, stejně jako Claude předpovídá další slovo. Pak ho přidá a hádá znovu.</span></li>
+        <li data-n="4"><b>Každý běh jinak</b><span>Další token se losuje z pravděpodobností (teplota a top-p). Proto každý běh nakreslí jinou cestu. Rozptyl cest ukazuje, jak moc si model není jistý.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="s-cream light">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>Fakta · stav k 28. 11. 2026 podle návodu</span><h2 class="block"><span>Kdo, co, za kolik.</span></h2></div>
+      <p class="reveal">Údaje z repozitáře Kronosu, Hugging Face a článku na arXiv, jak je shrnul původní návod.</p>
+    </div>
+    <div class="facts">
+      <div class="fact reveal"><span>Autoři</span><b>Yu Shi a tým, Tsinghua</b><p>Přijato na konferenci AAAI 2026.</p></div>
+      <div class="fact reveal"><span>Licence</span><b>MIT, zdarma</b><p>48 268 hvězd na GitHubu.</p></div>
+      <div class="fact reveal"><span>Trénováno na</span><b>12+ miliard svíček</b><p>Ze 45 burz.</p></div>
+      <div class="fact reveal"><span>Modely</span><b>mini · small · base</b><p>4,1 mil. / 24,7 mil. / 102,3 mil. parametrů. Kronos-large (499,2 mil.) není veřejný.</p></div>
+      <div class="fact reveal"><span>Běží na</span><b>NVIDIA, Apple Silicon, CPU</b><p>Tenhle web ho pouští na obyčejném CPU v GitHub Actions.</p></div>
+      <div class="fact reveal"><span>Co nevidí</span><b>Zprávy, výsledky, makro</b><p>Jen svíčky. Nic mimo graf.</p></div>
+    </div>
+  </div>
+</section>
+<section class="s-next">
+  <div class="wrap">
+    <a class="next" href="../navod/" data-key="next"><small>Další: 05 / 05</small><b>Návod</b><p>Spusť Kronos na svém počítači za 15 minut.</p><span class="arrow" aria-hidden="true">→</span></a>
+    <div class="pager"><a href="../realita/" data-key="prev" aria-label="Předchozí stránka">←</a><span><b>04</b> / 05</span><a class="home" href="../">Úvod</a><a href="../navod/" aria-label="Další stránka">→</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <b style="color:#fff">Zdroje</b>
+    <ol>
+      <li><a href="https://github.com/shiyu-coder/Kronos" target="_blank" rel="noopener">Kronos na GitHubu</a> (shiyu-coder, MIT): model, kód, README</li>
+      <li><a href="https://huggingface.co/NeoQuasar/Kronos-small" target="_blank" rel="noopener">NeoQuasar/Kronos-small</a> na Hugging Face: váhy modelu</li>
+      <li><a href="https://arxiv.org/abs/2508.02739" target="_blank" rel="noopener">Článek o Kronosu na arXiv</a> (Yu Shi a kol., Tsinghua, AAAI 2026)</li>
+      <li><a href="https://shiyu-coder.github.io/Kronos-demo/" target="_blank" rel="noopener">Živé demo Kronosu</a> (BTC/USDT)</li>
+      <li>Ceny: veřejné Yahoo Finance chart API, zpožděné, obnova jednou denně</li>
+      <li><a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code quickstart</a>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a></li>
+    </ol>
+    <p><b style="color:#fff">Není to finanční rada.</b> Kronos dělá předpovědi a předpovědi se pletou. Web nic neobchoduje, nepřipojuje se k brokerovi a nezadává příkazy. Všechno jen papírově. Neoficiální vzdělávací stránka, ne web autorů Kronosu.</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">KRONOS</div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

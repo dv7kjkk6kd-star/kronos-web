@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Předpověď — Kronos</title>
+<meta name="description" content="Interaktivní svíčkový graf: 5 běhů Kronosu pro BTC, ETH, Nvidii, Apple, S&P 500 a ČEZ.">
+<meta name="theme-color" content="#03181b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Předpověď — Kronos">
+<meta property="og:description" content="Interaktivní svíčkový graf: 5 běhů Kronosu pro BTC, ETH, Nvidii, Apple, S&P 500 a ČEZ.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/kronos-web/predpoved/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/kronos-web/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem('kronosDark')==='1')document.documentElement.classList.add('dark')}catch(e){}</script>
+
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com"><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&f[]=gambetta@500i&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-root="../">
+<div id="progress" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="wrap"><div class="bar">
+    <a class="logo" href="../" aria-label="Kronos, úvodní stránka"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#062a2b" stroke="#c6ff3d" stroke-opacity=".5"/><g class="c"><rect x="6" y="9" width="3.5" height="9" rx="1" fill="#19e3a5"/></g><g class="c"><rect x="12.2" y="12" width="3.5" height="8" rx="1" fill="#ff4d5e"/></g><g class="c"><rect x="18.5" y="6" width="3.5" height="10" rx="1" fill="#c6ff3d"/></g><path d="M20 6 L24 3" stroke="#c6ff3d" stroke-width="1.6" stroke-dasharray="2 2"/></svg><span>Kronos</span></a>
+    <nav id="nav" aria-label="Stránky"><a href="../predpoved/" aria-current="page">Předpověď</a><a href="../hra/">Ty vs Kronos</a><a href="../realita/">Realita</a><a href="../jak-to-funguje/">Jak to funguje</a><a href="../navod/">Návod</a></nav>
+    <button class="theme" type="button" aria-label="Přepnout na tmavý režim">🌙</button>
+    <a class="btn primary mag cta-top" href="../hra/">Porazíš AI? 🎯</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+  </div></div>
+</header>
+<main>
+<section class="first s-deep">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>01 · Předpověď · obnova <span data-updated>…</span> UTC</span><h1 class="split" data-auto>Co Kronos <span class="hl">čeká.</span></h1></div>
+      <p class="reveal">Model přečte posledních 400 svíček a pětkrát nezávisle předpoví další. Každý běh vybere jinou cestu: to je vzorkování, stejně jako když Claude odpoví pokaždé trochu jinak.</p>
+    </div>
+    <div class="tabs reveal" id="tabs" role="group" aria-label="Trh"></div>
+    <div class="chartbox reveal" id="chart"></div>
+    <div class="legend"><span><i style="background:#19e3a5"></i>svíčka nahoru</span><span><i style="background:#ff4d5e"></i>svíčka dolů</span><span><i style="background:linear-gradient(90deg,#c6ff3d,#5fb8ff,#d58bff)"></i>5 běhů Kronosu</span><span><i style="background:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 9px)"></i>průměr běhů</span><span><i style="background:rgba(47,107,255,.5)"></i>rozpětí běhů</span></div>
+    <div class="toggles" role="group" aria-label="Co ukázat">
+      <button class="chip" type="button" data-opt="runs" aria-pressed="true">Běhy</button>
+      <button class="chip" type="button" data-opt="band" aria-pressed="true">Rozpětí</button>
+      <button class="chip" type="button" data-opt="avg" aria-pressed="true">Průměr</button>
+      <button class="btn primary mag" id="replay" type="button" style="margin-left:auto">Přehrát znovu ✨</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi reveal"><span>Poslední zavírací cena</span><b class="num" id="k1">…</b></div>
+      <div class="kpi reveal"><span>Průměr běhů na konci</span><b class="num" id="k2">…</b></div>
+      <div class="kpi reveal"><span>Změna podle průměru</span><b class="num" id="k3">…</b></div>
+      <div class="kpi reveal"><span>Rozpětí běhů na konci</span><b class="num" id="k4" style="font-size:clamp(18px,1.9vw,26px)">…</b></div>
+    </div>
+    <p class="say reveal" id="say" aria-live="polite"></p>
+    <p class="warn reveal" style="margin-top:18px"><b>Není to rada k nákupu ani prodeji.</b> Graf ukazuje, co model vygeneroval, ne co se stane. Zpětný test na stránce Realita ukazuje, jak často se plete. Ceny jsou zpožděné.</p>
+  </div>
+</section>
+<style>.chartbox.play .run{stroke-dasharray:2000;stroke-dashoffset:2000;animation:drawp 1.8s cubic-bezier(.4,0,.2,1) forwards}</style>
+<section class="s-next">
+  <div class="wrap">
+    <a class="next" href="../hra/" data-key="next"><small>Další: 02 / 05</small><b>Ty vs Kronos</b><p>Hádej směr dřív než AI. Pak se odkryje realita.</p><span class="arrow" aria-hidden="true">→</span></a>
+    <div class="pager"><a href="../" data-key="prev" aria-label="Předchozí stránka">←</a><span><b>01</b> / 05</span><a class="home" href="../">Úvod</a><a href="../hra/" aria-label="Další stránka">→</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <b style="color:#fff">Zdroje</b>
+    <ol>
+      <li><a href="https://github.com/shiyu-coder/Kronos" target="_blank" rel="noopener">Kronos na GitHubu</a> (shiyu-coder, MIT): model, kód, README</li>
+      <li><a href="https://huggingface.co/NeoQuasar/Kronos-small" target="_blank" rel="noopener">NeoQuasar/Kronos-small</a> na Hugging Face: váhy modelu</li>
+      <li><a href="https://arxiv.org/abs/2508.02739" target="_blank" rel="noopener">Článek o Kronosu na arXiv</a> (Yu Shi a kol., Tsinghua, AAAI 2026)</li>
+      <li><a href="https://shiyu-coder.github.io/Kronos-demo/" target="_blank" rel="noopener">Živé demo Kronosu</a> (BTC/USDT)</li>
+      <li>Ceny: veřejné Yahoo Finance chart API, zpožděné, obnova jednou denně</li>
+      <li><a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code quickstart</a>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a></li>
+    </ol>
+    <p><b style="color:#fff">Není to finanční rada.</b> Kronos dělá předpovědi a předpovědi se pletou. Web nic neobchoduje, nepřipojuje se k brokerovi a nezadává příkazy. Všechno jen papírově. Neoficiální vzdělávací stránka, ne web autorů Kronosu.</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">KRONOS</div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

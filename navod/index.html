@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Návod: spusť Kronos u sebe — Kronos</title>
+<meta name="description" content="Instalace Kronosu krok za krokem, skript forecast.py a prompt pro Claude Code. Česky.">
+<meta name="theme-color" content="#03181b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Návod: spusť Kronos u sebe — Kronos">
+<meta property="og:description" content="Instalace Kronosu krok za krokem, skript forecast.py a prompt pro Claude Code. Česky.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/kronos-web/navod/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/kronos-web/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem('kronosDark')==='1')document.documentElement.classList.add('dark')}catch(e){}</script>
+
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com"><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&f[]=gambetta@500i&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-root="../">
+<div id="progress" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="wrap"><div class="bar">
+    <a class="logo" href="../" aria-label="Kronos, úvodní stránka"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#062a2b" stroke="#c6ff3d" stroke-opacity=".5"/><g class="c"><rect x="6" y="9" width="3.5" height="9" rx="1" fill="#19e3a5"/></g><g class="c"><rect x="12.2" y="12" width="3.5" height="8" rx="1" fill="#ff4d5e"/></g><g class="c"><rect x="18.5" y="6" width="3.5" height="10" rx="1" fill="#c6ff3d"/></g><path d="M20 6 L24 3" stroke="#c6ff3d" stroke-width="1.6" stroke-dasharray="2 2"/></svg><span>Kronos</span></a>
+    <nav id="nav" aria-label="Stránky"><a href="../predpoved/">Předpověď</a><a href="../hra/">Ty vs Kronos</a><a href="../realita/">Realita</a><a href="../jak-to-funguje/">Jak to funguje</a><a href="../navod/" aria-current="page">Návod</a></nav>
+    <button class="theme" type="button" aria-label="Přepnout na tmavý režim">🌙</button>
+    <a class="btn primary mag cta-top" href="../hra/">Porazíš AI? 🎯</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+  </div></div>
+</header>
+<main>
+<section class="first s-white light">
+  <div class="blob" data-speed=".12" style="width:400px;height:400px;background:var(--lime);right:-140px;top:80px"></div>
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>05 · Návod</span><h1 class="split" data-auto>Spusť ho <span class="hl">sám.</span></h1></div>
+      <p class="reveal">Přeložený a ověřený návod: na tomhle webu jsme ho prošli na Macu s Apple Silicon. Potřebuješ terminál, git a internet. Python řeší uv.</p>
+    </div>
+    <div class="warn reveal" style="margin-bottom:26px"><b>🛑 Přečti si nejdřív:</b> není to finanční rada a obchodování může přinést ztrátu. Kronos nic neobchoduje, jen čte svíčky a píše předpověď. Setup „TradingView + Claude, co vydělal tisíce“ je tvrzení jednoho tradera, ne typický výsledek. Každý backtest musí započítat poplatky a skluz. Všechno zkoušej papírově.</div>
+    <div class="guide">
+      <div class="gstep reveal"><div class="n">1</div><div><h3>Podívej se, jak vypadá předpověď</h3><p>Autoři provozují <a href="https://shiyu-coder.github.io/Kronos-demo/" target="_blank" rel="noopener">demo pro Bitcoin</a>: 30 předpovědí na 24 hodin, průměr jako čára a rozpětí jako pás. Podle návodu se od 4. 7. 2026 neaktualizuje, ber ho jako ukázku. Totéž, jen čerstvé, máš na stránce <a href="../predpoved/">Předpověď</a>.</p><p class="first">První krok: všimni si, jak se pás do 24. hodiny rozšíří.</p></div></div>
+      <div class="gstep reveal"><div class="n">2</div><div><h3>Nainstaluj Kronos</h3><p>Repozitář píše Python 3.10+, ale pandas 2.2.2 má hotové balíčky jen do 3.12 a nový PyTorch chce 3.11+. Nejjednodušší je <b>uv</b>: stáhne Python 3.12 jen pro tuhle složku. Instalace stahuje PyTorch, tak buď na dobré wifi. Po instalaci uv otevři nové okno terminálu.</p>
+        <div class="code"><div class="lbl">Mac / Linux: uv<button class="copy" type="button">Kopírovat</button></div><pre>curl -LsSf https://astral.sh/uv/install.sh | sh</pre></div>
+        <div class="code"><div class="lbl">Windows (PowerShell): uv<button class="copy" type="button">Kopírovat</button></div><pre>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</pre></div>
+        <div class="code"><div class="lbl">Mac / Linux: Kronos<button class="copy" type="button">Kopírovat</button></div><pre>git clone https://github.com/shiyu-coder/Kronos.git
+cd Kronos
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -r requirements.txt</pre></div>
+        <div class="code"><div class="lbl">Windows: Kronos<button class="copy" type="button">Kopírovat</button></div><pre>git clone https://github.com/shiyu-coder/Kronos.git
+cd Kronos
+uv venv --python 3.12
+.venv\Scripts\activate
+uv pip install -r requirements.txt</pre></div>
+        <p>Až se vrátíš později: <code>cd Kronos</code> a znovu aktivuj <code>.venv</code>.</p></div></div>
+      <div class="gstep reveal"><div class="n">3</div><div><h3>Vyber velikost modelu</h3><p>Váhy leží na Hugging Face pod <a href="https://huggingface.co/NeoQuasar/Kronos-small" target="_blank" rel="noopener">NeoQuasar</a>. Ručně je nestahuješ a účet nepotřebuješ: při prvním spuštění se stáhnou samy. <b>Kronos-small</b> (24,7 mil. parametrů, až 512 svíček) používá README i tenhle web. <b>Kronos-mini</b> (4,1 mil., až 2 048 svíček) je lehčí, <b>Kronos-base</b> (102,3 mil.) největší veřejný.</p><p class="first">První krok: začni se small. Měň jen když je pomalý.</p></div></div>
+      <div class="gstep reveal"><div class="n">4</div><div><h3>Sežeň svíčky</h3><p>Soubor potřebuje sloupec s časem a open, high, low, close (volume volitelně). Skript čte 400 svíček a předpoví dalších 120, takže potřebuješ aspoň <b>520 řádků</b>.</p><p><b>4a · cvičný soubor zdarma:</b> repozitář obsahuje 5minutové svíčky Alibaby (9988.HK) v <code>finetune_csv/data/HK_ali_09988_kline_5min_all.csv</code>. Nic nestahuješ.</p><p><b>4b · vlastní graf z TradingView:</b> v horní liště „Download chart data…“. Exportuje jen načtené svíčky, tak nejdřív odroluj doleva. Export je podle ceníku jen v plánech Plus, Premium a Ultimate.</p></div></div>
+      <div class="gstep reveal"><div class="n">5</div><div><h3>První předpověď</h3><p>Ulož skript jako <code>forecast.py</code> do složky Kronos. Schová posledních 120 svíček, třikrát je nechá předpovědět a nakreslí běhy přes realitu do <code>forecast.png</code>. Oproti originálu má jednu opravu: <code>model.eval()</code>, bez které na Macu s Apple Silicon padá chyba „scaled_dot_product_attention for MPS does not support dropout“.</p>
+        <div class="code"><div class="lbl">forecast.py<button class="copy" type="button">Kopírovat</button></div><pre id="script">načítám…</pre></div>
+        <div class="code"><div class="lbl">Spusť na cvičném souboru<button class="copy" type="button">Kopírovat</button></div><pre>python forecast.py finetune_csv/data/HK_ali_09988_kline_5min_all.csv</pre></div>
+        <div class="code"><div class="lbl">Pak na svém souboru<button class="copy" type="button">Kopírovat</button></div><pre>python forecast.py tvuj_graf.csv 120</pre></div>
+        <p>U nás na Macu M1: tři běhy za ~17 s. Výsledek na cvičném souboru: poslední svíčka 153,60, realita o 120 svíček později 161,60, všechny tři běhy kolem 140. Přesně ten případ, před kterým návod varuje.</p></div></div>
+      <div class="gstep reveal"><div class="n">6</div><div><h3>Ať to spustí a vysvětlí Claude Code</h3><p>Nainstaluj <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code</a> (placený plán Claude), otevři ho ve složce Kronos příkazem <code>claude</code> a vlož prompt. Před každým příkazem se zeptá. Poslední řádky ho drží na papíře.</p>
+        <div class="code"><div class="lbl">Prompt pro Claude Code<button class="copy" type="button">Kopírovat</button></div><pre>Tahle složka je repozitář Kronos (github.com/shiyu-coder/Kronos). Udělej po jednom:
+1. Když tu není .venv, vytvoř ho přes "uv venv --python 3.12" a nainstaluj requirements.txt přes uv.
+2. Spusť: python forecast.py [tvuj_soubor.csv] 120
+3. Otevři forecast.png a řekni mi lidsky, jak daleko od sebe skončily tři běhy a jak si každý vede proti skutečné ceně.
+4. Řekni mi, co tahle předpověď nemůže vědět: zprávy, výsledky firem, cokoli mimo svíčky.
+Pravidla: jen výzkum a papírové obchodování. Nepřipojuj se k žádnému brokerovi ani burze, nezadávej příkazy a nikam neposílej moje data.</pre></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="s-deep">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow"><i></i>Když něco nejde</span><h2 class="block"><span>Řešení problémů.</span></h2></div><p class="reveal">Nejčastější zádrhele, na které narazíš (a na které jsme narazili i my).</p></div>
+    <details class="reveal"><summary>Instalace padá na pandas nebo „Failed to build“</summary><div><p>Máš příliš nový Python. Vytvoř prostředí přes <code>uv venv --python 3.12</code> a instaluj přes <code>uv pip install -r requirements.txt</code>.</p></div></details>
+    <details class="reveal"><summary>„No module named 'model'“</summary><div><p>Spouštíš skript mimo složku Kronos. Přejdi do ní (<code>cd Kronos</code>), nebo nastav <code>PYTHONPATH=.</code> před příkazem.</p></div></details>
+    <details class="reveal"><summary>„MPS does not support dropout“ na Macu</summary><div><p>Model běží v trénovacím režimu. Přidej před vytvoření prediktoru <code>model.eval(); tokenizer.eval()</code>. Skript výš to už má.</p></div></details>
+    <details class="reveal"><summary>Příklad z README nenajde svůj datový soubor</summary><div><p>Ukázkový skript v README míří na soubor, který v repozitáři není. Použij <code>forecast.py</code> výš, ten zvládne libovolný soubor se svíčkami.</p></div></details>
+    <details class="reveal"><summary>„Need at least 520 candles“</summary><div><p>V souboru je málo řádků. V TradingView odroluj graf víc doleva a exportuj znovu, nebo zmenši počet předpovídaných svíček (druhý argument).</p></div></details>
+    <details class="reveal"><summary>Poprvé to dlouho visí</summary><div><p>Při prvním běhu se stahují váhy modelu z Hugging Face. Příště už je má uložené.</p></div></details>
+    <details class="reveal"><summary>Chci to klikací: webová aplikace z repozitáře</summary><div><p>Repozitář má ve složce <code>webui</code> vlastní webovou aplikaci (Flask). Spouští se lokálně, návod je v README té složky. Když se neotevře, zkontroluj, jestli běží ve stejném <code>.venv</code> a jestli port nepoužívá jiná aplikace.</p></div></details>
+    <div class="say reveal" style="margin-top:24px"><b>Udělej to teď:</b> spusť forecast.py na cvičném souboru a podívej se, jak daleko od sebe skončí tři běhy. Pak na svém grafu zapiš, kde běhy končí, a až ten čas přijde, porovnej se skutečnou cenou. To je tvůj papírový obchod. Žádné skutečné peníze se nehýbou.</div>
+  </div>
+</section>
+<script>fetch('../forecast.py').then(r=>r.text()).then(t=>{document.getElementById('script').textContent=t})</script>
+<section class="s-next">
+  <div class="wrap">
+    <a class="next" href="../predpoved/" data-key="next"><small>Další: 01 / 05</small><b>Předpověď</b><p>Co Kronos čeká na šesti trzích. Klikni na svíčky.</p><span class="arrow" aria-hidden="true">→</span></a>
+    <div class="pager"><a href="../jak-to-funguje/" data-key="prev" aria-label="Předchozí stránka">←</a><span><b>05</b> / 05</span><a class="home" href="../">Úvod</a><a href="../predpoved/" aria-label="Další stránka">→</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <b style="color:#fff">Zdroje</b>
+    <ol>
+      <li><a href="https://github.com/shiyu-coder/Kronos" target="_blank" rel="noopener">Kronos na GitHubu</a> (shiyu-coder, MIT): model, kód, README</li>
+      <li><a href="https://huggingface.co/NeoQuasar/Kronos-small" target="_blank" rel="noopener">NeoQuasar/Kronos-small</a> na Hugging Face: váhy modelu</li>
+      <li><a href="https://arxiv.org/abs/2508.02739" target="_blank" rel="noopener">Článek o Kronosu na arXiv</a> (Yu Shi a kol., Tsinghua, AAAI 2026)</li>
+      <li><a href="https://shiyu-coder.github.io/Kronos-demo/" target="_blank" rel="noopener">Živé demo Kronosu</a> (BTC/USDT)</li>
+      <li>Ceny: veřejné Yahoo Finance chart API, zpožděné, obnova jednou denně</li>
+      <li><a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code quickstart</a>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a></li>
+    </ol>
+    <p><b style="color:#fff">Není to finanční rada.</b> Kronos dělá předpovědi a předpovědi se pletou. Web nic neobchoduje, nepřipojuje se k brokerovi a nezadává příkazy. Všechno jen papírově. Neoficiální vzdělávací stránka, ne web autorů Kronosu.</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">KRONOS</div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>
