@@ -310,7 +310,7 @@ footer a{color:#cfe9e1}
 
 @media (max-width:1060px){.top nav{gap:12px}.top nav a{font-size:14px}.top .cta-top{display:none}}
 @media (max-width:860px){
-  .top nav{display:none}.menu-btn{display:inline-grid;margin-left:auto}
+  .top nav{display:none}.theme{margin-left:auto}.menu-btn{display:inline-grid}
   .top nav.open{display:flex;position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:2px;padding:12px;border-radius:24px;background:#062a2b;border:1px solid rgba(255,255,255,.15)}
   .top nav.open a{padding:13px 16px;font-size:17px;margin:0;border-radius:14px}
   .top nav a[aria-current=page]::before{display:none}
